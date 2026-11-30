@@ -13,8 +13,8 @@
     // 1. Create a Digital Product on Gumroad (e.g., "SlashPrompt Pro — Lifetime License", $9 one-time)
     // 2. Enable "Generate a unique license key per sale" in Gumroad product settings
     // 3. Copy your Product ID from Gumroad -> Product -> Share / API and paste it below
-    GUMROAD_PRODUCT_ID: "REPLACE_WITH_YOUR_GUMROAD_PRODUCT_ID",
-    GUMROAD_CHECKOUT_URL: "https://gumroad.com/l/slashprompt-pro",
+    GUMROAD_PRODUCT_ID: "yx69zDg9ah7RHs7YANYs6g==",
+    GUMROAD_CHECKOUT_URL: "https://8431912393394.gumroad.com/l/rbeqdw",
 
     PRO_PRICE_LABEL: "$9 one-time",
 
