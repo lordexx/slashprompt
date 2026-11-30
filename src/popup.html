@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlashPrompt</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">//</span>
+        <div>
+          <div class="brand-name">SlashPrompt</div>
+          <div class="brand-sub" id="statusSubtitle">Type // in any text box</div>
+        </div>
+      </div>
+      <span class="plan-pill" id="planBadge">FREE</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="prompts" data-i18n="tabPrompts">Prompts</button>
+      <button class="tab" data-tab="settings" data-i18n="tabSettings">Settings</button>
+      <button class="tab" data-tab="pro" id="proTabBtn" data-i18n="tabPro">Pro ★</button>
+    </nav>
+
+    <!-- PROMPTS TAB -->
+    <section class="panel active" id="tab-prompts">
+      <div class="toolbar">
+        <input type="text" id="searchInput" class="input" data-i18n-placeholder="searchPlaceholder" placeholder="Search title, shortcut, or text..." />
+        <button id="newPromptBtn" class="btn btn-primary" data-i18n="newBtn">+ New</button>
+      </div>
+
+      <div class="usage-bar" id="usageBar">
+        <span id="usageText">0 / 10 prompts used</span>
+        <button class="link-btn" id="usageUpgradeBtn" data-i18n="unlockUnlimited">Unlock Unlimited</button>
+      </div>
+
+      <!-- Inline Editor Form -->
+      <form id="promptForm" class="card editor hidden">
+        <div class="editor-head">
+          <strong id="editorTitle">New Prompt</strong>
+          <button type="button" id="cancelEditBtn" class="icon-btn" title="Cancel">✕</button>
+        </div>
+
+        <input type="hidden" id="editId" />
+
+        <div class="row-2">
+          <div class="field">
+            <label for="pTitle" data-i18n="lblTitle">Title</label>
+            <input type="text" id="pTitle" class="input" data-i18n-placeholder="phTitle" placeholder="e.g. Cold Outreach Email" required />
+          </div>
+          <div class="field">
+            <label for="pShortcut" data-i18n="lblShortcut">Shortcut</label>
+            <input type="text" id="pShortcut" class="input mono" data-i18n-placeholder="phShortcut" placeholder="e.g. cold" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pCategory" data-i18n="lblCategory">Category</label>
+          <input type="text" id="pCategory" class="input" data-i18n-placeholder="phCategory" placeholder="AI, Work, Coding, Writing..." />
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="pBody" data-i18n="lblBody">Prompt / Snippet Text</label>
+            <div class="token-pills">
+              <button type="button" class="token-btn" data-token="{{date}}">+date</button>
+              <button type="button" class="token-btn" data-token="{{clipboard}}">+clip</button>
+              <button type="button" class="token-btn" data-token="{{tema}}">+var</button>
+            </div>
+          </div>
+          <textarea id="pBody" class="textarea" rows="5" data-i18n-placeholder="phBody" placeholder="Write your prompt here..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="cancelEditBtn2" class="btn" data-i18n="btnCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" data-i18n="btnSave">Save Prompt</button>
+        </div>
+      </form>
+
+      <div id="promptList" class="prompt-list"></div>
+    </section>
+
+    <!-- SETTINGS TAB -->
+    <section class="panel" id="tab-settings">
+      <div class="card">
+        <div class="setting-row">
+          <div>
+            <div class="setting-title" data-i18n="setEnableTitle">Enable SlashPrompt</div>
+            <div class="setting-desc" data-i18n="setEnableDesc">Show the floating palette when you type your trigger.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enabledToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="setting-row">
+          <div>
+            <div class="setting-title" data-i18n="setLangTitle">Language / Idioma</div>
+            <div class="setting-desc" data-i18n="setLangDesc">Auto-detects your browser language or pick manually.</div>
+          </div>
+          <select id="langSelect" class="select">
+            <option value="auto" data-i18n="langAuto">Auto</option>
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="setting-row">
+          <div>
+            <div class="setting-title"><span data-i18n="setTriggerTitle">Trigger Prefix</span> <span class="pro-tag">PRO</span></div>
+            <div class="setting-desc" data-i18n="setTriggerDesc">Characters that open the quick palette.</div>
+          </div>
+          <select id="triggerSelect" class="select mono">
+            <option value="//">//</option>
+            <option value=";">;</option>
+            <option value="!!">!!</option>
+            <option value="/p">/p</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="setting-row">
+          <div>
+            <div class="setting-title"><span data-i18n="setSyncTitle">Browser Sync</span> <span class="pro-tag">PRO</span></div>
+            <div class="setting-desc" data-i18n="setSyncDesc">Sync prompts across your signed-in browsers.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="syncToggle" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="setting-title"><span data-i18n="setBackupTitle">Backup &amp; Portability</span> <span class="pro-tag">PRO</span></div>
+        <div class="setting-desc" style="margin-bottom: 10px;" data-i18n="setBackupDesc">Export all prompts to JSON or import a shared pack.</div>
+        <div class="row-2">
+          <button id="exportBtn" class="btn" data-i18n="btnExport">Export JSON</button>
+          <button id="importBtn" class="btn" data-i18n="btnImport">Import JSON</button>
+          <input type="file" id="importFile" accept=".json" class="hidden" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="setting-row">
+          <div>
+            <div class="setting-title" data-i18n="setResetTitle">Reset Starter Prompts</div>
+            <div class="setting-desc" data-i18n="setResetDesc">Restore the 6 default example prompts.</div>
+          </div>
+          <button id="resetBtn" class="btn btn-danger" data-i18n="btnReset">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRO / LICENSE TAB -->
+    <section class="panel" id="tab-pro">
+      <div class="card pro-hero" id="proHeroCard">
+        <div class="pro-eyebrow" data-i18n="proEyebrow">PAY ONCE · OWN FOREVER · NO SUBSCRIPTION</div>
+        <h2 class="pro-title" data-i18n="proTitle">SlashPrompt Pro</h2>
+        <p class="pro-copy" data-i18n="proCopy">100% local, private &amp; lightning-fast across ChatGPT, Claude, Gemini, Gmail and every site.</p>
+        <ul class="pro-features">
+          <li data-i18n-html="proF1">✓ Unlimited prompts &amp; text snippets</li>
+          <li data-i18n-html="proF2">✓ Dynamic <code>{{variables}}</code> fill-in modal on custom prompts</li>
+          <li data-i18n-html="proF3">✓ Custom trigger prefixes (<code>;</code>, <code>!!</code>, <code>/p</code>)</li>
+          <li data-i18n-html="proF4">✓ JSON Export &amp; Import backups</li>
+          <li data-i18n-html="proF5">✓ Built-in browser sync across your devices</li>
+        </ul>
+        <a id="checkoutLink" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-full" data-i18n="proCta">
+          Get Lifetime License — $9 one-time
+        </a>
+      </div>
+
+      <div class="card" id="licenseActiveCard" style="display:none;">
+        <div class="setting-title" style="color:#4ade80;" data-i18n="licActiveTitle">✓ Pro License Active</div>
+        <div class="setting-desc" id="licenseDetails" style="margin: 6px 0 12px;"></div>
+        <button id="deactivateBtn" class="btn btn-danger" data-i18n="btnDeactivate">Remove License from This Browser</button>
+      </div>
+
+      <div class="card" id="licenseFormCard">
+        <div class="setting-title" data-i18n="licHaveKey">Already have a license key?</div>
+        <div class="setting-desc" style="margin-bottom: 8px;" data-i18n="licPasteDesc">Paste the key from your Gumroad receipt below.</div>
+        <div class="row-inline">
+          <input type="text" id="licenseInput" class="input mono" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+          <button id="activateBtn" class="btn btn-primary" data-i18n="btnActivate">Activate</button>
+        </div>
+        <div id="licenseMessage" class="feedback"></div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

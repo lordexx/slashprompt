@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlashPrompt — Local AI Prompt &amp; Text Expander (No Subscription)</title>
+  <meta name="description" content="Type // anywhere to expand AI prompts &amp; text snippets across ChatGPT, Claude, Gemini, Gmail &amp; every site. 100% local, private, pay once." />
+  <style>
+    :root { --bg:#0b1120; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#6366f1; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:920px; margin:0 auto; padding:48px 20px 80px; }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:56px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+    .logo { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#6366f1,#8b5cf6); display:inline-flex; align-items:center; justify-content:center; color:#fff; }
+    nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:20px; }
+    nav a:hover { color:#fff; }
+    .hero { text-align:center; max-width:680px; margin:0 auto 56px; }
+    .pill { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.5px; color:#a5b4fc; background:rgba(99,102,241,.16); border:1px solid rgba(99,102,241,.35); padding:4px 12px; border-radius:999px; margin-bottom:18px; }
+    h1 { font-size:clamp(34px,5vw,52px); line-height:1.12; margin-bottom:16px; }
+    .sub { font-size:18px; color:var(--muted); margin-bottom:28px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+    .btn { padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; border:1px solid #334155; color:#fff; background:#1e293b; }
+    .btn-primary { background:var(--accent); border-color:var(--accent); }
+    .btn-primary:hover { background:#4f46e5; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:44px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; }
+    .card h3 { font-size:16px; margin-bottom:6px; }
+    .card p { font-size:14px; color:var(--muted); }
+    .pricing { margin-top:56px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px; }
+    .price-card.pro { border-color:var(--accent); background:linear-gradient(160deg,#131c36,#0f172a); }
+    .price { font-size:34px; font-weight:800; margin:10px 0 14px; }
+    .price span { font-size:14px; font-weight:500; color:var(--muted); }
+    ul { list-style:none; display:flex; flex-direction:column; gap:8px; font-size:14px; color:#cbd5e1; margin-bottom:20px; }
+    footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); }
+    footer a { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="logo">//</span> SlashPrompt</div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">100% LOCAL · NO ACCOUNT · NO SUBSCRIPTION</span>
+      <h1>Type <code>//</code> anywhere to expand AI prompts in 1 keystroke.</h1>
+      <p class="sub">Works across ChatGPT, Claude, Gemini, Gmail, LinkedIn, Notion &amp; every website. Private by design — your prompts never leave your browser.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Get SlashPrompt Free</a>
+        <a class="btn" href="#pricing">Unlock Pro ($9 Lifetime)</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Works on Every Website</h3>
+        <p>Standard inputs, textareas, and rich editors (ChatGPT, Claude, Gemini, Gmail) — without fragile DOM hacks that break every week.</p>
+      </div>
+      <div class="card">
+        <h3>Dynamic <code>{{variables}}</code></h3>
+        <p>Build reusable templates with fill-in fields like <code>{{name}}</code> and <code>{{topic}}</code> plus automatic <code>{{date}}</code>, <code>{{time}}</code>, and <code>{{clipboard}}</code>.</p>
+      </div>
+      <div class="card">
+        <h3>100% Local &amp; Private</h3>
+        <p>Zero external servers, zero analytics, zero login walls. Everything stays in your browser storage (with optional native Browser Sync).</p>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="price-card">
+        <h3>Free Forever</h3>
+        <div class="price">$0 <span>/ forever</span></div>
+        <ul>
+          <li>✓ Up to 10 prompts &amp; snippets</li>
+          <li>✓ Instant <code>//</code> palette on every site</li>
+          <li>✓ Built-in date, time, URL &amp; title tokens</li>
+          <li>✓ Bilingual (English &amp; Español)</li>
+        </ul>
+      </div>
+      <div class="price-card pro">
+        <h3>Pro Lifetime</h3>
+        <div class="price">$9 <span>one-time payment</span></div>
+        <ul>
+          <li>✓ Unlimited prompts &amp; snippets</li>
+          <li>✓ Dynamic <code>{{variables}}</code> modal on all prompts</li>
+          <li>✓ Custom trigger prefixes (<code>;</code>, <code>!!</code>, <code>/p</code>)</li>
+          <li>✓ JSON Export &amp; Import backups</li>
+          <li>✓ Built-in Browser Sync across devices</li>
+        </ul>
+        <a class="btn btn-primary" style="display:block;text-align:center;" href="https://gumroad.com/l/slashprompt-pro" target="_blank" rel="noopener">Get Lifetime License ($9)</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 SlashPrompt</span>
+      <span><a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "SlashPrompt — Expansor de Prompts IA y Texto Local"
+  },
+  "extDescription": {
+    "message": "Escribe // en cualquier web para insertar prompts de IA y textos rápidos en ChatGPT, Claude, Gemini, Gmail y más. 100% local."
+  }
+}

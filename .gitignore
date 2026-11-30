@@ -1,0 +1,4 @@
+dist/_staging/
+.DS_Store
+Thumbs.db
+*.log
