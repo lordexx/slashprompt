@@ -1,14 +1,33 @@
-# Builds clean store-ready ZIP archives for Microsoft Edge / Chrome AND Firefox ($0 stores)
+# Builds clean store-ready ZIP archives with POSIX forward-slash (/) entry paths for Edge, Chrome, and Firefox
 $ErrorActionPreference = "Stop"
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $root = Split-Path -Parent $PSScriptRoot
 $distDir = Join-Path $root "dist"
 New-Item -ItemType Directory -Force -Path $distDir | Out-Null
 
+function Create-PosixZip([string]$sourceDir, [string]$zipPath) {
+    if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+    $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $baseLen = (Resolve-Path $sourceDir).Path.TrimEnd('\', '/').Length + 1
+        Get-ChildItem -Path $sourceDir -Recurse -File | ForEach-Object {
+            $relPath = $_.FullName.Substring($baseLen).Replace('\', '/')
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $zip,
+                $_.FullName,
+                $relPath,
+                [System.IO.Compression.CompressionLevel]::Optimal
+            ) | Out-Null
+        }
+    } finally {
+        $zip.Dispose()
+    }
+}
+
 function Build-Package([string]$zipName, [bool]$forFirefox) {
     $zipPath = Join-Path $distDir $zipName
-    if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
-
     $staging = Join-Path $distDir "_staging"
     if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
     New-Item -ItemType Directory -Force -Path $staging | Out-Null
@@ -38,9 +57,9 @@ function Build-Package([string]$zipName, [bool]$forFirefox) {
         Copy-Item (Join-Path $root "manifest.json") $staging
     }
 
-    Compress-Archive -Path (Join-Path $staging "*") -DestinationPath $zipPath -CompressionLevel Optimal
+    Create-PosixZip $staging $zipPath
     Remove-Item $staging -Recurse -Force
-    Write-Output "Built release archive: $zipPath"
+    Write-Output "Built POSIX ZIP: $zipPath"
 }
 
 Build-Package "slashprompt-v1.0.0.zip" $false
