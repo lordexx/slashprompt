@@ -55,7 +55,7 @@ function Create-Icon([int]$size, [string]$outPath) {
     $bmp.Dispose()
 }
 
-foreach ($s in @(16, 32, 48, 128)) {
+foreach ($s in @(16, 32, 48, 64, 128)) {
     Create-Icon $s (Join-Path $iconDir "icon$s.png")
 }
 
