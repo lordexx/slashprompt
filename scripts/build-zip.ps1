@@ -25,8 +25,11 @@ function Build-Package([string]$zipName, [bool]$forFirefox) {
         }
         $manifestObj | Add-Member -NotePropertyName "browser_specific_settings" -NotePropertyValue ([ordered]@{
             gecko = [ordered]@{
-                id = "slashprompt@local-extensions.app"
-                strict_min_version = "109.0"
+                id = "slashprompt@lordexx.github.io"
+                strict_min_version = "140.0"
+                data_collection_permissions = [ordered]@{
+                    required = @("none")
+                }
             }
         })
         $json = $manifestObj | ConvertTo-Json -Depth 10
