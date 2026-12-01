@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lordexx.github.io/slashprompt/sitemap.xml

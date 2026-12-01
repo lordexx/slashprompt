@@ -4,37 +4,78 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SlashPrompt — Local AI Prompt &amp; Text Expander (No Subscription)</title>
-  <meta name="description" content="Type // anywhere to expand AI prompts &amp; text snippets across ChatGPT, Claude, Gemini, Gmail &amp; every site. 100% local, private, pay once." />
+  <meta name="description" content="Type // anywhere to expand AI prompts &amp; text snippets across ChatGPT, Claude, Gemini, Gmail &amp; every site. 100% local, private, pay once ($9 lifetime)." />
+  <meta name="keywords" content="AI prompt manager, text expander, ChatGPT prompt library, Claude prompts, Gemini prompts, Chrome extension, Firefox add-on, Opera extension, local first, no subscription" />
+  <link rel="canonical" href="https://lordexx.github.io/slashprompt/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lordexx.github.io/slashprompt/" />
+  <meta property="og:title" content="SlashPrompt — Type // Anywhere to Expand AI Prompts" />
+  <meta property="og:description" content="100% local-first AI prompt manager &amp; text expander for ChatGPT, Claude, Gemini, Gmail &amp; every website. Free forever + $9 optional Lifetime Pro." />
+  <meta property="og:image" content="https://lordexx.github.io/slashprompt/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SlashPrompt — Local AI Prompt &amp; Text Expander" />
+  <meta name="twitter:description" content="Type // anywhere to insert reusable AI prompts with dynamic {{variables}}. Zero tracking, zero monthly subscription." />
+  <meta name="twitter:image" content="https://lordexx.github.io/slashprompt/og-preview.png" />
   <style>
-    :root { --bg:#0b1120; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#6366f1; }
+    :root { --bg:#0b1120; --surface:#0f172a; --surface2:#1e293b; --border:#273549; --text:#f8fafc; --muted:#94a3b8; --accent:#6366f1; --accent2:#8b5cf6; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width:920px; margin:0 auto; padding:48px 20px 80px; }
-    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:56px; }
+    .wrap { max-width:960px; margin:0 auto; padding:36px 20px 80px; }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:48px; gap:12px; flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
-    .logo { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#6366f1,#8b5cf6); display:inline-flex; align-items:center; justify-content:center; color:#fff; }
-    nav a { color:var(--muted); text-decoration:none; font-size:14px; margin-left:20px; }
+    .logo { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:inline-flex; align-items:center; justify-content:center; color:#fff; letter-spacing:-1px; }
+    nav { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    nav a { color:var(--muted); text-decoration:none; font-size:14px; }
     nav a:hover { color:#fff; }
-    .hero { text-align:center; max-width:680px; margin:0 auto 56px; }
-    .pill { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.5px; color:#a5b4fc; background:rgba(99,102,241,.16); border:1px solid rgba(99,102,241,.35); padding:4px 12px; border-radius:999px; margin-bottom:18px; }
-    h1 { font-size:clamp(34px,5vw,52px); line-height:1.12; margin-bottom:16px; }
-    .sub { font-size:18px; color:var(--muted); margin-bottom:28px; }
+    .lang-btn { background:var(--surface2); border:1px solid var(--border); color:#c7d2fe; border-radius:8px; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .hero { text-align:center; max-width:740px; margin:0 auto 44px; }
+    .pill { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.5px; color:#a5b4fc; background:rgba(99,102,241,.16); border:1px solid rgba(99,102,241,.35); padding:4px 12px; border-radius:999px; margin-bottom:16px; }
+    h1 { font-size:clamp(32px,5vw,50px); line-height:1.12; margin-bottom:16px; }
+    h1 code { background:rgba(99,102,241,.2); color:#a5b4fc; padding:0 10px; border-radius:10px; font-size:.9em; }
+    .sub { font-size:17.5px; color:var(--muted); margin-bottom:26px; }
     .cta-row { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
-    .btn { padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; border:1px solid #334155; color:#fff; background:#1e293b; }
+    .btn { padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; font-size:14.5px; border:1px solid #334155; color:#fff; background:var(--surface2); cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background 120ms, transform 120ms; }
+    .btn:hover { background:#273549; transform:translateY(-1px); }
     .btn-primary { background:var(--accent); border-color:var(--accent); }
     .btn-primary:hover { background:#4f46e5; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:44px; }
+
+    /* Interactive Live Demo */
+    .demo-section { max-width:760px; margin:0 auto 60px; background:var(--surface); border:1px solid #334155; border-radius:16px; padding:20px; box-shadow:0 24px 60px rgba(2,6,23,.55); position:relative; }
+    .demo-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:8px; }
+    .demo-label { font-size:12.5px; font-weight:700; color:#a5b4fc; display:flex; align-items:center; gap:8px; }
+    .demo-dot { width:8px; height:8px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px #4ade80; }
+    .demo-chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .chip { background:var(--surface2); border:1px solid var(--border); color:#cbd5e1; font-family:ui-monospace,Consolas,monospace; font-size:11.5px; padding:3px 8px; border-radius:6px; cursor:pointer; }
+    .chip:hover { border-color:var(--accent); color:#fff; }
+    .demo-box-wrap { position:relative; }
+    .demo-textarea { width:100%; min-height:125px; background:#020617; color:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; font-size:14.5px; font-family:inherit; outline:none; resize:vertical; }
+    .demo-textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(99,102,241,.2); }
+    .demo-palette { position:absolute; left:14px; top:56px; width:340px; max-width:calc(100% - 28px); background:#0f172a; border:1px solid #475569; border-radius:12px; box-shadow:0 18px 40px rgba(0,0,0,.6); overflow:hidden; display:none; z-index:20; }
+    .demo-palette.open { display:block; }
+    .dp-head { padding:7px 12px; background:#1e293b; border-bottom:1px solid #334155; font-size:11px; color:#94a3b8; display:flex; justify-content:space-between; }
+    .dp-item { padding:9px 12px; cursor:pointer; border-bottom:1px solid #1e293b; }
+    .dp-item:hover, .dp-item.active { background:#1e293b; box-shadow:inset 3px 0 0 #818cf8; }
+    .dp-row { display:flex; justify-content:space-between; font-size:13px; font-weight:600; }
+    .dp-slug { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:#a5b4fc; background:rgba(99,102,241,.18); padding:1px 6px; border-radius:4px; }
+    .dp-prev { font-size:11.5px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-top:44px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; }
     .card h3 { font-size:16px; margin-bottom:6px; }
     .card p { font-size:14px; color:var(--muted); }
+    .card code { background:var(--surface2); padding:1px 5px; border-radius:4px; color:#c7d2fe; }
     .pricing { margin-top:56px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
-    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px; }
+    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px; display:flex; flex-direction:column; }
     .price-card.pro { border-color:var(--accent); background:linear-gradient(160deg,#131c36,#0f172a); }
     .price { font-size:34px; font-weight:800; margin:10px 0 14px; }
     .price span { font-size:14px; font-weight:500; color:var(--muted); }
-    ul { list-style:none; display:flex; flex-direction:column; gap:8px; font-size:14px; color:#cbd5e1; margin-bottom:20px; }
+    ul { list-style:none; display:flex; flex-direction:column; gap:8px; font-size:14px; color:#cbd5e1; margin-bottom:22px; flex:1; }
+    .install-box { margin-top:56px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; }
+    .install-box h2 { font-size:20px; margin-bottom:10px; }
+    .install-box ol { margin-left:20px; color:#cbd5e1; font-size:14px; display:flex; flex-direction:column; gap:6px; }
     footer { margin-top:64px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); }
-    footer a { color:var(--muted); }
+    footer a { color:var(--muted); text-decoration:none; }
+    footer a:hover { color:#fff; }
   </style>
 </head>
 <body>
@@ -42,66 +83,219 @@
     <header>
       <div class="brand"><span class="logo">//</span> SlashPrompt</div>
       <nav>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="privacy.html">Privacy</a>
+        <a href="#demo" data-i18n="navDemo">Live Demo</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+        <button class="lang-btn" id="langToggle">ES / EN</button>
       </nav>
     </header>
 
     <section class="hero">
-      <span class="pill">100% LOCAL · NO ACCOUNT · NO SUBSCRIPTION</span>
-      <h1>Type <code>//</code> anywhere to expand AI prompts in 1 keystroke.</h1>
-      <p class="sub">Works across ChatGPT, Claude, Gemini, Gmail, LinkedIn, Notion &amp; every website. Private by design — your prompts never leave your browser.</p>
+      <span class="pill" data-i18n="pill">100% LOCAL · NO ACCOUNT · NO SUBSCRIPTION</span>
+      <h1 data-i18n-html="heroTitle">Type <code>//</code> anywhere to expand AI prompts in 1 keystroke.</h1>
+      <p class="sub" data-i18n="heroSub">Works across ChatGPT, Claude, Gemini, Gmail, LinkedIn, Notion &amp; every website. Private by design — your prompts never leave your browser.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#pricing">Get SlashPrompt Free</a>
-        <a class="btn" href="#pricing">Unlock Pro ($9 Lifetime)</a>
+        <a class="btn btn-primary" href="https://github.com/lordexx/slashprompt/releases/latest" target="_blank" rel="noopener" data-i18n="ctaDownload">Download Free Extension</a>
+        <a class="btn" href="https://8431912393394.gumroad.com/l/rbeqdw" target="_blank" rel="noopener" data-i18n="ctaPro">Unlock Pro — $9 Lifetime</a>
+      </div>
+    </section>
+
+    <!-- LIVE INTERACTIVE DEMO -->
+    <section id="demo" class="demo-section">
+      <div class="demo-top">
+        <span class="demo-label"><span class="demo-dot"></span> <span data-i18n="demoLabel">Try it live right here — type // below or click a shortcut:</span></span>
+        <div class="demo-chips">
+          <button class="chip" data-try="//email">//email</button>
+          <button class="chip" data-try="//sum">//sum</button>
+          <button class="chip" data-try="//review">//review</button>
+        </div>
+      </div>
+      <div class="demo-box-wrap">
+        <textarea id="demoInput" class="demo-textarea" placeholder="Click here and type // to watch the floating command palette appear..."></textarea>
+        <div id="demoPalette" class="demo-palette"></div>
       </div>
     </section>
 
     <section id="features" class="grid">
       <div class="card">
-        <h3>Works on Every Website</h3>
-        <p>Standard inputs, textareas, and rich editors (ChatGPT, Claude, Gemini, Gmail) — without fragile DOM hacks that break every week.</p>
+        <h3 data-i18n="f1t">Works on Every Website</h3>
+        <p data-i18n="f1d">Standard inputs, textareas, and rich editors (ChatGPT, Claude, Gemini, Gmail) — without fragile DOM hacks that break every week.</p>
       </div>
       <div class="card">
-        <h3>Dynamic <code>{{variables}}</code></h3>
-        <p>Build reusable templates with fill-in fields like <code>{{name}}</code> and <code>{{topic}}</code> plus automatic <code>{{date}}</code>, <code>{{time}}</code>, and <code>{{clipboard}}</code>.</p>
+        <h3 data-i18n-html="f2t">Dynamic <code>{{variables}}</code></h3>
+        <p data-i18n-html="f2d">Build reusable templates with fill-in fields like <code>{{name}}</code> and <code>{{topic}}</code> plus automatic <code>{{date}}</code>, <code>{{time}}</code>, and <code>{{clipboard}}</code>.</p>
       </div>
       <div class="card">
-        <h3>100% Local &amp; Private</h3>
-        <p>Zero external servers, zero analytics, zero login walls. Everything stays in your browser storage (with optional native Browser Sync).</p>
+        <h3 data-i18n="f3t">100% Local &amp; Private</h3>
+        <p data-i18n="f3d">Zero external servers, zero analytics, zero login walls. Everything stays in your browser storage (with optional native Browser Sync).</p>
       </div>
     </section>
 
     <section id="pricing" class="pricing">
       <div class="price-card">
-        <h3>Free Forever</h3>
-        <div class="price">$0 <span>/ forever</span></div>
+        <h3 data-i18n="pFreeTitle">Free Forever</h3>
+        <div class="price">$0 <span data-i18n="pFreeSub">/ forever</span></div>
         <ul>
-          <li>✓ Up to 10 prompts &amp; snippets</li>
-          <li>✓ Instant <code>//</code> palette on every site</li>
-          <li>✓ Built-in date, time, URL &amp; title tokens</li>
-          <li>✓ Bilingual (English &amp; Español)</li>
+          <li data-i18n="pf1">✓ Up to 10 prompts &amp; snippets</li>
+          <li data-i18n-html="pf2">✓ Instant <code>//</code> palette on every site</li>
+          <li data-i18n="pf3">✓ Built-in date, time, URL &amp; title tokens</li>
+          <li data-i18n="pf4">✓ Bilingual (English &amp; Español)</li>
         </ul>
+        <a class="btn" style="justify-content:center;" href="https://github.com/lordexx/slashprompt/releases/latest" target="_blank" rel="noopener" data-i18n="btnGetFree">Download Free (Chrome / Edge / Firefox / Opera)</a>
       </div>
       <div class="price-card pro">
-        <h3>Pro Lifetime</h3>
-        <div class="price">$9 <span>one-time payment</span></div>
+        <h3 data-i18n="pProTitle">Pro Lifetime</h3>
+        <div class="price">$9 <span data-i18n="pProSub">one-time payment</span></div>
         <ul>
-          <li>✓ Unlimited prompts &amp; snippets</li>
-          <li>✓ Dynamic <code>{{variables}}</code> modal on all prompts</li>
-          <li>✓ Custom trigger prefixes (<code>;</code>, <code>!!</code>, <code>/p</code>)</li>
-          <li>✓ JSON Export &amp; Import backups</li>
-          <li>✓ Built-in Browser Sync across devices</li>
+          <li data-i18n="pp1">✓ Unlimited prompts &amp; snippets</li>
+          <li data-i18n-html="pp2">✓ Dynamic <code>{{variables}}</code> modal on all prompts</li>
+          <li data-i18n-html="pp3">✓ Custom trigger prefixes (<code>;</code>, <code>!!</code>, <code>/p</code>)</li>
+          <li data-i18n="pp4">✓ JSON Export &amp; Import backups</li>
+          <li data-i18n="pp5">✓ Built-in Browser Sync across devices</li>
         </ul>
-        <a class="btn btn-primary" style="display:block;text-align:center;" href="https://8431912393394.gumroad.com/l/rbeqdw" target="_blank" rel="noopener">Get Lifetime License ($9)</a>
+        <a class="btn btn-primary" style="justify-content:center;" href="https://8431912393394.gumroad.com/l/rbeqdw" target="_blank" rel="noopener" data-i18n="btnBuyPro">Get Lifetime License ($9)</a>
       </div>
+    </section>
+
+    <section class="install-box">
+      <h2 data-i18n="instTitle">Quick Install (Chrome, Edge, Brave, Opera, Firefox)</h2>
+      <ol>
+        <li data-i18n-html="inst1">Download the latest release ZIP from <a style="color:#a5b4fc;" href="https://github.com/lordexx/slashprompt/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> (or install directly from Firefox Add-ons / Opera Add-ons once listed).</li>
+        <li data-i18n-html="inst2">Unzip the folder, open <code>chrome://extensions</code> or <code>edge://extensions</code>, turn on <strong>Developer Mode</strong>, and click <strong>Load unpacked</strong>.</li>
+        <li data-i18n-html="inst3">Open ChatGPT, Claude, Gemini, or Gmail, type <code>//</code>, and press <strong>Enter</strong>.</li>
+      </ol>
     </section>
 
     <footer>
       <span>© 2026 SlashPrompt</span>
-      <span><a href="privacy.html">Privacy Policy</a></span>
+      <span>
+        <a href="https://github.com/lordexx/slashprompt" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="privacy.html">Privacy Policy</a>
+      </span>
     </footer>
   </div>
+
+  <script>
+    const PROMPTS = [
+      { slug: "email", title: "Professional Email Reply", body: "Hi there,\n\nThanks for reaching out today. Here is a quick update:\n\n- Key progress completed\n- Next steps scheduled\n\nBest regards," },
+      { slug: "sum", title: "Summarize + Action Items", body: "Summarize the content below into:\n1. Top 5 key takeaways\n2. Concrete action items\n3. Open questions or risks\n\nContent:\n" },
+      { slug: "review", title: "Code Review & Bug Hunt", body: "Review the code below as a senior engineer. Focus on bugs, edge cases, security issues, and simpler refactoring. Return concrete fixes only." },
+      { slug: "polish", title: "Polish & Clarify Writing", body: "Rewrite the text below so it is clear, concise, and natural without changing the core meaning:\n\n" }
+    ];
+
+    const input = document.getElementById("demoInput");
+    const pal = document.getElementById("demoPalette");
+    let activeIdx = 0;
+    let currentMatches = [];
+
+    function renderDemo(query) {
+      const q = query.toLowerCase();
+      currentMatches = PROMPTS.filter(p => p.slug.includes(q) || p.title.toLowerCase().includes(q));
+      if (!currentMatches.length) { pal.classList.remove("open"); return; }
+      activeIdx = Math.min(activeIdx, currentMatches.length - 1);
+      pal.innerHTML = `<div class="dp-head"><span>// SlashPrompt</span><span>//${q}</span></div>` +
+        currentMatches.map((p, i) => `
+          <div class="dp-item ${i === activeIdx ? "active" : ""}" data-idx="${i}">
+            <div class="dp-row"><span>${p.title}</span><span class="dp-slug">//${p.slug}</span></div>
+            <div class="dp-prev">${p.body.replace(/\n/g, " ")}</div>
+          </div>
+        `).join("");
+      pal.classList.add("open");
+      pal.querySelectorAll(".dp-item").forEach(el => {
+        el.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          insertDemo(currentMatches[Number(el.dataset.idx)]);
+        });
+      });
+    }
+
+    function insertDemo(prompt) {
+      const pos = input.selectionStart;
+      const before = input.value.slice(0, pos);
+      const idx = before.lastIndexOf("//");
+      if (idx !== -1) {
+        input.value = before.slice(0, idx) + prompt.body + input.value.slice(pos);
+      } else {
+        input.value = prompt.body;
+      }
+      pal.classList.remove("open");
+      input.focus();
+    }
+
+    input.addEventListener("input", () => {
+      const before = input.value.slice(0, input.selectionStart);
+      const idx = before.lastIndexOf("//");
+      if (idx !== -1 && !/\s/.test(before.slice(idx + 2))) {
+        renderDemo(before.slice(idx + 2));
+      } else {
+        pal.classList.remove("open");
+      }
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (!pal.classList.contains("open")) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); activeIdx = (activeIdx + 1) % currentMatches.length; renderDemo(input.value.slice(input.value.lastIndexOf("//") + 2)); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); activeIdx = (activeIdx - 1 + currentMatches.length) % currentMatches.length; renderDemo(input.value.slice(input.value.lastIndexOf("//") + 2)); }
+      else if (e.key === "Enter" || e.key === "Tab") { e.preventDefault(); insertDemo(currentMatches[activeIdx]); }
+      else if (e.key === "Escape") { pal.classList.remove("open"); }
+    });
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        input.value = btn.dataset.try;
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+        renderDemo(btn.dataset.try.slice(2));
+      });
+    });
+
+    const COPY = {
+      es: {
+        navDemo: "Demo en vivo", navFeatures: "Funciones", navPricing: "Precios", navPrivacy: "Privacidad",
+        pill: "100% LOCAL · SIN CUENTAS · SIN SUSCRIPCIÓN",
+        heroTitle: "Escribe <code>//</code> en cualquier web para insertar prompts de IA al instante.",
+        heroSub: "Funciona en ChatGPT, Claude, Gemini, Gmail, LinkedIn, Notion y cualquier sitio web. 100% privado: tus prompts nunca salen de tu navegador.",
+        ctaDownload: "Descargar Extensión Gratis", ctaPro: "Desbloquear Pro — $9 Vitalicio",
+        demoLabel: "Pruébalo en vivo aquí — escribe // abajo o haz clic en un atajo:",
+        f1t: "Funciona en cualquier sitio", f1d: "Inputs, textareas y editores ricos (ChatGPT, Claude, Gemini, Gmail) sin hacks frágiles que se rompen cada semana.",
+        f2t: "Variables dinámicas <code>{{variables}}</code>", f2d: "Crea plantillas reutilizables con campos como <code>{{nombre}}</code> y <code>{{tema}}</code>, más <code>{{date}}</code>, <code>{{time}}</code> y <code>{{clipboard}}</code>.",
+        f3t: "100% Local y Privado", f3d: "Cero servidores externos, cero rastreo, cero registros obligatorios. Todo vive en tu navegador.",
+        pFreeTitle: "Gratis para siempre", pFreeSub: "/ siempre",
+        pf1: "✓ Hasta 10 prompts y plantillas", pf2: "✓ Paleta instantánea <code>//</code> en cualquier web",
+        pf3: "✓ Tokens automáticos de fecha, hora, URL y título", pf4: "✓ Bilingüe (Español e Inglés)",
+        btnGetFree: "Descargar Gratis (Chrome / Edge / Firefox / Opera)",
+        pProTitle: "Pro Vitalicio", pProSub: "pago único",
+        pp1: "✓ Prompts y plantillas ilimitados", pp2: "✓ Ventana de <code>{{variables}}</code> en todos tus prompts",
+        pp3: "✓ Prefijos personalizados (<code>;</code>, <code>!!</code>, <code>/p</code>)", pp4: "✓ Respaldos Exportar / Importar JSON",
+        pp5: "✓ Sincronización nativa entre dispositivos", btnBuyPro: "Obtener Licencia Vitalicia ($9)",
+        instTitle: "Instalación rápida (Chrome, Edge, Brave, Opera, Firefox)",
+        inst1: "Descarga el último archivo ZIP en <a style='color:#a5b4fc;' href='https://github.com/lordexx/slashprompt/releases/latest' target='_blank' rel='noopener'>GitHub Releases</a>.",
+        inst2: "Descomprime la carpeta, abre <code>chrome://extensions</code> o <code>edge://extensions</code>, activa <strong>Modo de desarrollador</strong> y pulsa <strong>Cargar descomprimida</strong>.",
+        inst3: "Abre ChatGPT, Claude, Gemini o Gmail, escribe <code>//</code> y pulsa <strong>Enter</strong>."
+      }
+    };
+
+    let lang = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
+    const originals = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => originals[el.dataset.i18n] = el.textContent);
+    document.querySelectorAll("[data-i18n-html]").forEach(el => originals[el.dataset.i18nHtml] = el.innerHTML);
+
+    function applyLang() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        el.textContent = (lang === "es" && COPY.es[k]) ? COPY.es[k] : originals[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.dataset.i18nHtml;
+        el.innerHTML = (lang === "es" && COPY.es[k]) ? COPY.es[k] : originals[k];
+      });
+    }
+    applyLang();
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "es" ? "en" : "es";
+      applyLang();
+    });
+  </script>
 </body>
 </html>
