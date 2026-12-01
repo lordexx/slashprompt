@@ -139,10 +139,17 @@
       color: var(--text);
       text-decoration: none;
       letter-spacing: -0.02em;
+      min-width: 0;
+    }
+    .brand span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .brand-mark {
       width: 34px;
       height: 34px;
+      flex-shrink: 0;
       border-radius: 9px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
@@ -218,7 +225,7 @@
       box-shadow: 0 14px 32px rgba(79, 70, 229, 0.42);
       border-color: transparent;
     }
-    .btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 9px; }
+    .btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 9px; white-space: nowrap; flex-shrink: 0; }
     .btn-full { width: 100%; }
 
     /* Hero */
