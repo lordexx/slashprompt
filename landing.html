@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-soft: #f1f5f9;
+      --bg-code: #0f172a;
+      --text: #0f172a;
+      --text-soft: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-2: #7c3aed;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --accent-ring: rgba(79, 70, 229, 0.25);
+      --ok: #15803d;
+      --ok-soft: rgba(21, 128, 61, 0.12);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 22px 55px rgba(15, 23, 42, 0.10);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #070b14;
+        --bg-elev: #0f172a;
+        --bg-soft: #162036;
+        --bg-code: #020617;
+        --text: #f8fafc;
+        --text-soft: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border: #1e293b;
+        --border-strong: #334155;
+        --accent: #6366f1;
+        --accent-2: #8b5cf6;
+        --accent-hover: #4f46e5;
+        --accent-soft: rgba(99, 102, 241, 0.18);
+        --accent-ring: rgba(129, 140, 248, 0.30);
+        --ok: #4ade80;
+        --ok-soft: rgba(74, 222, 128, 0.14);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 26px 65px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #070b14;
+      --bg-elev: #0f172a;
+      --bg-soft: #162036;
+      --bg-code: #020617;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --accent: #6366f1;
+      --accent-2: #8b5cf6;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --accent-ring: rgba(129, 140, 248, 0.30);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 26px 65px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    html[data-gumroad-launched] form[data-gumroad-waitlist],
+    html[data-gumroad-launched] .waitlist-wrap {
+      display: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      z-index: 999;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 12px; }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(620px 380px at 14% 0%, rgba(99, 102, 241, 0.14), transparent 70%),
+        radial-gradient(560px 360px at 88% 8%, rgba(139, 92, 246, 0.12), transparent 70%);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 64px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: -1px;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-link {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .nav-link:hover { color: var(--text); background: var(--bg-soft); }
+
+    .theme-btn {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 9px;
+      height: 36px;
+      padding: 0 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 22px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent-ring);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(79, 70, 229, 0.32);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-hover), var(--accent-2));
+      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.42);
+      border-color: transparent;
+    }
+    .btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 9px; }
+    .btn-full { width: 100%; }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 44px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.6vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero h1 .slash-chip {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0 10px;
+      border-radius: 10px;
+      font-size: 0.88em;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .price-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-weight: 800;
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-dot {
+      color: var(--ok);
+      font-weight: 900;
+    }
+
+    /* Interactive Demo Card */
+    .demo-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .demo-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .dot-r { background: #f87171; }
+    .dot-y { background: #fbbf24; }
+    .dot-g { background: #4ade80; }
+    .demo-shortcuts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .demo-wrap { position: relative; }
+    .demo-textarea {
+      width: 100%;
+      min-height: 170px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-code);
+      color: #f8fafc;
+      padding: 14px;
+      font-size: 14px;
+      font-family: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .demo-palette {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 52px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: none;
+      z-index: 20;
+    }
+    .demo-palette.open { display: block; }
+    .dp-head {
+      padding: 7px 12px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+    }
+    .dp-item {
+      padding: 9px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid #1e293b;
+    }
+    .dp-item:hover, .dp-item.active {
+      background: #1e293b;
+      box-shadow: inset 3px 0 0 #818cf8;
+    }
+    .dp-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; }
+    .dp-slug {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.22);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .dp-prev {
+      font-size: 11.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .demo-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Official Cover Showcase (Populated with product's own Gumroad cover URL) */
+    .cover-showcase {
+      margin: 22px 0 10px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      box-shadow: var(--shadow-sm);
+    }
+    .cover-showcase img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 56px 0;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+    .section-head h2 {
+      font-size: clamp(24px, 3.3vw, 34px);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      color: var(--text-soft);
+      font-size: 15.5px;
+    }
+
+    /* Value Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 14px;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .card h3 { font-size: 16.5px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--text-soft); }
+    .card code {
+      background: var(--bg-soft);
+      color: var(--accent);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    /* Bundle Breakdown (2-in-1) */
+    .bundle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .bundle-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 26px;
+      position: relative;
+    }
+    .bundle-card.bonus {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      background: linear-gradient(165deg, color-mix(in srgb, var(--accent) 8%, var(--bg-elev)), var(--bg-elev));
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .bundle-card h3 { font-size: 21px; margin-bottom: 8px; }
+    .bundle-card .sub { color: var(--text-soft); font-size: 14.5px; margin-bottom: 16px; }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+    .check-list li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .check-list .ck { color: var(--ok); font-weight: 900; flex-shrink: 0; }
+
+    /* Interactive 100-Prompt Vault Explorer */
+    .vault-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .vtab {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vtab.active, .vtab:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .vault-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .vp-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .vp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .vp-title { font-weight: 700; font-size: 14px; }
+    .vp-slug {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .vp-body {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-family: ui-monospace, Consolas, monospace;
+      background: var(--bg-soft);
+      padding: 10px;
+      border-radius: 8px;
+      line-height: 1.45;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; background: var(--bg-soft); }
+    tr:last-child td { border-bottom: none; }
+    .col-hl { font-weight: 800; color: var(--accent); }
+
+    /* Pricing & Seat Selector Card */
+    .pricing-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-elev);
+      border: 2px solid var(--accent);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: var(--shadow-lg);
+    }
+    .pricing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .price-big {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .price-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    .seat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .seat-row .btn { flex: 1; min-width: 180px; }
+    .rating-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-soft);
+      background: var(--bg-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-top: 12px;
+    }
+    .stars { color: #f59e0b; letter-spacing: 1px; }
+
+    /* Product Description Box (live interpolated by Gumroad) */
+    .live-desc {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-soft);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details.faq {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq summary::after {
+      content: "+";
+      font-size: 19px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    /* Waitlist fallback (auto-hidden once published via html[data-gumroad-launched]) */
+    .waitlist-wrap {
+      max-width: 520px;
+      margin: 28px auto 0;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    .waitlist-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .waitlist-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 46px;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--text-soft); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .bundle-grid, .vault-preview-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-link { display: none; }
+      .hero { padding-top: 34px; }
+      .pricing-box { padding: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">//</span>
+        <span data-gumroad-field="name">SlashPrompt Pro — Lifetime License</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#bundle">What's Included</a>
+        <a class="nav-link" href="#vault">100 Prompts</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-pressed="false" aria-label="Toggle light and dark mode">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+          <span id="themeLabel">Theme</span>
+        </button>
+        <button class="btn btn-primary btn-sm" type="button" data-gumroad-action="buy">
+          Get It · <span data-gumroad-field="price">$9</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Pay Once · 100% Local · Bonus 100-Prompt Vault Included</div>
+          <h1>Type <span class="slash-chip">//</span> anywhere to expand AI prompts in 1 keystroke.</h1>
+          <p class="hero-lead">
+            Stop paying monthly subscriptions just to save reusable prompts and replies. Unlock <strong>SlashPrompt Pro</strong> for life — plus get the complete <strong>AI Prompt Vault 2026</strong> (100 engineered prompts in 4 instant formats) included free.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" type="button" data-gumroad-action="buy">
+              <span>I want this!</span>
+              <span class="price-pill">— <span data-gumroad-field="price">$9</span></span>
+            </button>
+            <a class="btn" href="#bundle">See what's inside</a>
+          </div>
+
+          <div class="trust-strip" role="list">
+            <span class="trust-item" role="listitem"><span class="trust-dot">✓</span> One-time payment, never recurring</span>
+            <span class="trust-item" role="listitem"><span class="trust-dot">✓</span> Zero cloud tracking or login</span>
+            <span class="trust-item" role="listitem"><span class="trust-dot">✓</span> Instant license key + ZIP download</span>
+          </div>
+
+          <div class="rating-bar" aria-label="Product rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <strong data-gumroad-field="rating">New</strong>
+            <span>·</span>
+            <span data-gumroad-field="review-count">Be the first to review</span>
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE // DEMO -->
+        <div class="demo-card" aria-label="Interactive SlashPrompt demo">
+          <div class="demo-chrome">
+            <div class="demo-dots">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+              <span style="margin-left:6px;">Try it live — type <code>//</code> below</span>
+            </div>
+            <div class="demo-shortcuts">
+              <button class="chip-btn" type="button" data-try="//email">//email</button>
+              <button class="chip-btn" type="button" data-try="//review">//review</button>
+              <button class="chip-btn" type="button" data-try="//sum">//sum</button>
+            </div>
+          </div>
+
+          <div class="demo-wrap">
+            <label for="demoBox" class="skip-link">Interactive prompt expander demo input</label>
+            <textarea id="demoBox" class="demo-textarea" placeholder="Click here and type // (or tap a shortcut chip above) to test the floating command palette..."></textarea>
+            <div id="demoPalette" class="demo-palette" role="listbox" aria-label="Prompt suggestions"></div>
+          </div>
+
+          <div class="demo-hint">
+            <span>Works on ChatGPT · Claude · Gemini · Gmail · LinkedIn · Notion</span>
+            <span>↑↓ + Enter</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY IT BEATS SUBSCRIPTIONS -->
+    <section class="block" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="why-heading">Built for speed, privacy, and zero subscription fatigue.</h2>
+          <p>Most prompt managers lock your snippets behind accounts, break whenever ChatGPT changes its layout, and bill you every single month.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">//</div>
+            <h3>Works in Every Text Box</h3>
+            <p>Standard inputs, textareas, and rich editors (ChatGPT, Claude, Gemini, Gmail, Slack, Notion) via an isolated Shadow DOM palette — no fragile DOM injection.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">{{}}</div>
+            <h3>Dynamic Variables &amp; Tokens</h3>
+            <p>Turn static prompts into reusable mini-forms using <code>{{topic}}</code> or <code>{{tone:direct}}</code>, plus instant <code>{{date}}</code>, <code>{{time}}</code>, <code>{{url}}</code>, and <code>{{clipboard}}</code>.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">0₿</div>
+            <h3>100% Local-First Privacy</h3>
+            <p>No external database, no telemetry, no account required. Your prompts live strictly in your browser storage with optional native Browser Sync.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-IN-1 BUNDLE BREAKDOWN -->
+    <section id="bundle" class="block" aria-labelledby="bundle-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="bundle-heading">Everything unlocked with one <span data-gumroad-field="price">$9</span> payment</h2>
+          <p>You get the permanent Pro browser extension license AND our complete 100-prompt interactive vault bundled together.</p>
+        </div>
+
+        <figure class="cover-showcase">
+          <img
+            src="https://public-files.gumroad.com/fp2uvryxjj94r61pn9jeqf84nnrz"
+            alt="AI Prompt Vault 2026 Edition — 100 engineered prompts across 8 categories included free with SlashPrompt Pro"
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+        </figure>
+
+        <div class="bundle-grid" style="margin-top:22px;">
+          <article class="bundle-card">
+            <span class="tag">Part 1 · Lifetime License Key</span>
+            <h3>SlashPrompt Pro Extension</h3>
+            <p class="sub">Activate in 5 seconds inside Chrome, Edge, Brave, Opera, or Firefox — bilingual English &amp; Español included.</p>
+            <ul class="check-list">
+              <li><span class="ck">✓</span><span><strong>Unlimited prompts &amp; text snippets</strong> (removes the 10-prompt free cap)</span></li>
+              <li><span class="ck">✓</span><span><strong>Dynamic <code>{{variables}}</code> fill-in modal</strong> on all your custom prompts</span></li>
+              <li><span class="ck">✓</span><span><strong>Custom trigger prefixes</strong> — switch from <code>//</code> to <code>;</code>, <code>!!</code>, or <code>/p</code></span></li>
+              <li><span class="ck">✓</span><span><strong>1-click JSON Export &amp; Import</strong> to back up or share prompt packs</span></li>
+              <li><span class="ck">✓</span><span><strong>Native Browser Sync</strong> across your signed-in browsers (zero external servers)</span></li>
+            </ul>
+          </article>
+
+          <article class="bundle-card bonus">
+            <span class="tag tag-ok">Part 2 · Included Free Bonus (ZIP)</span>
+            <h3>AI Prompt Vault 2026 (100 Prompts)</h3>
+            <p class="sub">100 genuinely engineered, zero-fluff prompts across 8 categories — delivered immediately in 4 ready-to-use formats:</p>
+            <ul class="check-list">
+              <li><span class="ck">✓</span><span><strong>Offline Interactive Web App (<code>vault.html</code>):</strong> Search, filter, fill variables, and copy in 1 click</span></li>
+              <li><span class="ck">✓</span><span><strong>Notion / Excel / Google Sheets CSV:</strong> UTF-8 database ready for instant import</span></li>
+              <li><span class="ck">✓</span><span><strong>Markdown Handbook:</strong> Clean reference for Obsidian, Notion, or VS Code</span></li>
+              <li><span class="ck">✓</span><span><strong>SlashPrompt 1-Click JSON Pack:</strong> Load all 100 prompts into SlashPrompt Pro in 2 seconds</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 100-PROMPT VAULT PREVIEW -->
+    <section id="vault" class="block" aria-labelledby="vault-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="vault-heading">Peek inside the 100-Prompt Vault</h2>
+          <p>8 practical categories crafted for ChatGPT, Claude, Gemini, and Perplexity. Click a category to preview real templates included in the download.</p>
+        </div>
+
+        <div class="vault-tabs" role="tablist" aria-label="Prompt categories">
+          <button class="vtab active" type="button" role="tab" aria-selected="true" data-cat="Writing">Writing (13)</button>
+          <button class="vtab" type="button" role="tab" aria-selected="false" data-cat="Coding">Coding (14)</button>
+          <button class="vtab" type="button" role="tab" aria-selected="false" data-cat="Business">Business (13)</button>
+          <button class="vtab" type="button" role="tab" aria-selected="false" data-cat="Marketing">Marketing (13)</button>
+          <button class="vtab" type="button" role="tab" aria-selected="false" data-cat="Career">Career &amp; Data (23)</button>
+          <button class="vtab" type="button" role="tab" aria-selected="false" data-cat="Productivity">Learning &amp; SOPs (24)</button>
+        </div>
+
+        <div id="vaultGrid" class="vault-preview-grid"></div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="block" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="compare-heading">Why pay $120/year for a text expander?</h2>
+          <p>Compare SlashPrompt Pro against popular subscription-based prompt managers.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>SlashPrompt Pro</th>
+                <th>Subscription Prompt Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pricing</td>
+                <td class="col-hl"><span data-gumroad-field="price">$9</span> once · yours forever</td>
+                <td>$60 – $588 / year recurring</td>
+              </tr>
+              <tr>
+                <td>Account &amp; Cloud Tracking</td>
+                <td class="col-hl">None (100% local-first)</td>
+                <td>Account required, cloud-stored</td>
+              </tr>
+              <tr>
+                <td>Works across ChatGPT, Claude, Gemini &amp; Gmail</td>
+                <td class="col-hl">Yes — universal <code>//</code> trigger</td>
+                <td>Often ChatGPT-only or breaks on DOM changes</td>
+              </tr>
+              <tr>
+                <td>100-Prompt Offline Vault + CSV + JSON Pack</td>
+                <td class="col-hl">Included free</td>
+                <td>Sold separately or upsold</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING CTA -->
+    <section id="buy" class="block" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="pricing-box">
+          <div class="pricing-top">
+            <div>
+              <span class="tag">Lifetime Access · Instant Delivery</span>
+              <h2 id="pricing-heading" style="font-size:26px;letter-spacing:-0.02em;" data-gumroad-field="name">SlashPrompt Pro — Lifetime License</h2>
+              <p class="price-note">License key emailed immediately + instant ZIP download of AI Prompt Vault 2026.</p>
+            </div>
+            <div style="text-align:right;">
+              <div class="price-big" data-gumroad-field="price">$9</div>
+              <div class="price-note">One-time payment · No subscription</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="button" data-gumroad-action="buy" data-gumroad-quantity="1" style="padding:15px 24px;font-size:16px;">
+            I want this! — Unlock Pro + 100 Prompts (<span data-gumroad-field="price">$9</span>)
+          </button>
+
+          <div class="seat-row">
+            <button class="btn btn-sm" type="button" data-gumroad-action="buy" data-gumroad-quantity="3">
+              Buy 3 Team Seats
+            </button>
+            <button class="btn btn-sm" type="button" data-gumroad-action="buy" data-gumroad-quantity="5">
+              Buy 5 Team Seats
+            </button>
+          </div>
+
+          <div class="live-desc" data-gumroad-field="description">
+            Unlock SlashPrompt Pro with a single $9 one-time payment — no subscription, 100% local privacy. Includes unlimited prompts, dynamic {{variables}}, custom triggers, JSON export/import, Browser Sync, and the complete AI Prompt Vault 2026 ZIP.
+          </div>
+        </div>
+
+        <!-- Waitlist form (shown only if product is ever unpublished with waitlist on; hidden automatically when live) -->
+        <div class="waitlist-wrap">
+          <strong>Get notified the moment SlashPrompt Pro launches</strong>
+          <form class="waitlist-form" data-gumroad-waitlist>
+            <label for="wl-email" class="skip-link">Email address</label>
+            <input id="wl-email" type="email" name="email" required placeholder="you@example.com" />
+            <button class="btn btn-primary btn-sm" type="submit">Notify me</button>
+            <p data-gumroad-waitlist-message style="width:100%;font-size:13px;color:var(--text-soft);margin-top:4px;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="block" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq" id="faq-first">
+            <summary>How do I activate Pro after purchasing?</summary>
+            <p>Immediately after checkout, Gumroad emails you your unique license key and download link for the 100-Prompt Vault ZIP. Open the SlashPrompt extension icon → click the <strong>Pro ★</strong> tab → paste your key → click <strong>Activate</strong>. Done in 5 seconds.</p>
+          </details>
+          <details class="faq">
+            <summary>Which browsers are supported?</summary>
+            <p>SlashPrompt runs on Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi, Arc, and Mozilla Firefox. You can also download the free extension package anytime from <a href="https://lordexx.github.io/slashprompt/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">the official homepage</a>.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I use the 100-Prompt Vault without installing the browser extension?</summary>
+            <p>Yes! The included ZIP contains <code>vault.html</code> (a self-contained offline web app you double-click to open in any browser), plus a clean CSV for Notion/Excel/Google Sheets and a Markdown handbook.</p>
+          </details>
+          <details class="faq">
+            <summary>Is there any monthly fee or hidden subscription?</summary>
+            <p>Never. You pay once and keep your Pro license and the entire 100-prompt pack forever, with zero external servers or tracking.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 SlashPrompt · 100% Local-First Privacy</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="https://lordexx.github.io/slashprompt/" target="_blank" rel="noopener noreferrer">Official Website</a>
+        <a href="https://github.com/lordexx/slashprompt" target="_blank" rel="noopener noreferrer">Open Source (GitHub)</a>
+        <a href="https://lordexx.github.io/slashprompt/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Light / Dark mode toggle respecting system preference
+      var root = document.documentElement;
+      var themeBtn = document.getElementById("themeToggle");
+      var themeIcon = document.getElementById("themeIcon");
+      var themeLabel = document.getElementById("themeLabel");
+
+      function isDarkNow() {
+        var forced = root.getAttribute("data-theme");
+        if (forced === "dark") return true;
+        if (forced === "light") return false;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+
+      function syncThemeBtn() {
+        var dark = isDarkNow();
+        themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+        themeIcon.textContent = dark ? "☀" : "☾";
+        themeLabel.textContent = dark ? "Light" : "Dark";
+      }
+
+      themeBtn.addEventListener("click", function () {
+        root.setAttribute("data-theme", isDarkNow() ? "light" : "dark");
+        syncThemeBtn();
+      });
+      syncThemeBtn();
+
+      // 2. Interactive live // prompt expander demo
+      var DEMO_PROMPTS = [
+        {
+          slug: "email",
+          title: "Professional Email Reply",
+          body: "Hi {{name:Alex}},\n\nThanks for reaching out today. Regarding {{topic:our Q4 launch}}, here is a quick update:\n\n- Core milestone completed\n- Next steps ready for review\n\nBest regards,"
+        },
+        {
+          slug: "review",
+          title: "Senior Code Review & Bug Audit",
+          body: "Review the code below as a principal engineer. List only concrete issues grouped by:\n1. Bugs & edge cases\n2. Security or performance bottlenecks\n3. Minimal refactoring diff\n\n```\n\n```"
+        },
+        {
+          slug: "sum",
+          title: "BLUF Executive Summary",
+          body: "Summarize the content below using BLUF (Bottom Line Up Front):\n- 1-sentence verdict\n- Top 5 key takeaways\n- Action items & open risks\n\nContent:\n"
+        },
+        {
+          slug: "polish",
+          title: "Executive Clarity Rewrite",
+          body: "Rewrite the text below for a busy executive audience. Cut filler by 30%, use active voice, and preserve every fact:\n\n"
+        }
+      ];
+
+      var demoBox = document.getElementById("demoBox");
+      var demoPalette = document.getElementById("demoPalette");
+      var activeIdx = 0;
+      var matches = [];
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function insertDemo(item) {
+        var pos = demoBox.selectionStart || demoBox.value.length;
+        var before = demoBox.value.slice(0, pos);
+        var idx = before.lastIndexOf("//");
+        if (idx !== -1) {
+          demoBox.value = before.slice(0, idx) + item.body + demoBox.value.slice(pos);
+        } else {
+          demoBox.value = item.body;
+        }
+        demoPalette.classList.remove("open");
+        demoBox.focus();
+      }
+
+      function renderPalette(query) {
+        var q = (query || "").toLowerCase();
+        matches = DEMO_PROMPTS.filter(function (p) {
+          return p.slug.indexOf(q) !== -1 || p.title.toLowerCase().indexOf(q) !== -1;
+        });
+        if (!matches.length) {
+          demoPalette.classList.remove("open");
+          return;
+        }
+        if (activeIdx >= matches.length) activeIdx = 0;
+        var html = '<div class="dp-head"><span>// SlashPrompt</span><span>//' + esc(q) + "</span></div>";
+        for (var i = 0; i < matches.length; i++) {
+          var p = matches[i];
+          html += '<div class="dp-item' + (i === activeIdx ? " active" : "") + '" role="option" data-idx="' + i + '">' +
+            '<div class="dp-row"><span>' + esc(p.title) + '</span><span class="dp-slug">//' + esc(p.slug) + "</span></div>" +
+            '<div class="dp-prev">' + esc(p.body.replace(/\n/g, " ")) + "</div></div>";
+        }
+        demoPalette.innerHTML = html;
+        demoPalette.classList.add("open");
+        var nodes = demoPalette.querySelectorAll(".dp-item");
+        for (var j = 0; j < nodes.length; j++) {
+          nodes[j].addEventListener("mousedown", function (ev) {
+            ev.preventDefault();
+            insertDemo(matches[Number(this.getAttribute("data-idx"))]);
+          });
+        }
+      }
+
+      demoBox.addEventListener("input", function () {
+        var before = demoBox.value.slice(0, demoBox.selectionStart);
+        var idx = before.lastIndexOf("//");
+        if (idx !== -1 && !/\s/.test(before.slice(idx + 2))) {
+          renderPalette(before.slice(idx + 2));
+        } else {
+          demoPalette.classList.remove("open");
+        }
+      });
+
+      demoBox.addEventListener("keydown", function (ev) {
+        if (!demoPalette.classList.contains("open")) return;
+        if (ev.key === "ArrowDown") {
+          ev.preventDefault();
+          activeIdx = (activeIdx + 1) % matches.length;
+          renderPalette(demoBox.value.slice(demoBox.value.lastIndexOf("//") + 2));
+        } else if (ev.key === "ArrowUp") {
+          ev.preventDefault();
+          activeIdx = (activeIdx - 1 + matches.length) % matches.length;
+          renderPalette(demoBox.value.slice(demoBox.value.lastIndexOf("//") + 2));
+        } else if (ev.key === "Enter" || ev.key === "Tab") {
+          ev.preventDefault();
+          insertDemo(matches[activeIdx]);
+        } else if (ev.key === "Escape") {
+          demoPalette.classList.remove("open");
+        }
+      });
+
+      var chips = document.querySelectorAll(".chip-btn");
+      for (var c = 0; c < chips.length; c++) {
+        chips[c].addEventListener("click", function () {
+          var val = this.getAttribute("data-try");
+          demoBox.value = val;
+          demoBox.focus();
+          demoBox.setSelectionRange(val.length, val.length);
+          renderPalette(val.slice(2));
+        });
+      }
+
+      // 3. Interactive 100-Prompt Vault category previewer
+      var VAULT_SAMPLES = {
+        Writing: [
+          { slug: "polish-pro", title: "Executive Clarity Rewrite", body: "Rewrite for {{audience:busy executive}}. Cut filler by 30%, active voice, preserve every fact..." },
+          { slug: "story-hook", title: "High-Retention Article Intro", body: "Write 5 opening hooks (max 45 words) on {{topic}} for {{audience}}. Avoid clichés..." },
+          { slug: "summary-exec", title: "BLUF Executive Summary", body: "Summarize using Bottom Line Up Front: 1-sentence verdict, 5 takeaways, decisions & risks..." }
+        ],
+        Coding: [
+          { slug: "bug-hunt", title: "Senior Code Review & Bug Audit", body: "Review {{language:JavaScript}} code as a principal engineer: bugs, security flaws, minimal diff..." },
+          { slug: "root-cause", title: "Systematic Error Debugger", body: "Diagnose {{error}} in {{stack}}: most likely root cause, exact minimal fix, regression check..." },
+          { slug: "sql-opt", title: "SQL Query & Index Advisor", body: "Write an optimized {{dialect:PostgreSQL}} query for {{goal}} + recommend composite indexes..." }
+        ],
+        Business: [
+          { slug: "idea-stress", title: "Brutal Startup Stress Test", body: "Act as a skeptical angel investor. Expose top 5 failure risks of {{idea}} + cheapest $0 validation..." },
+          { slug: "pricing-tier", title: "Pricing & Packaging Architect", body: "Design 2-3 tiers for {{product}}: one-time vs subscription, anchor psychology, unit economics..." },
+          { slug: "mvp-scope", title: "Weekend MVP Scope Cutter", body: "Cut {{idea}} into a shippable 48-hour MVP: max 5 must-haves + explicit cut list..." }
+        ],
+        Marketing: [
+          { slug: "lp-hero", title: "High-Converting Hero Copy", body: "Write 5 hero variations for {{product}} targeting {{audience}}: eyebrow, headline, CTA..." },
+          { slug: "seo-cluster", title: "Low-Competition SEO Plan", body: "Generate 15 long-tail, high-buyer-intent keywords for {{niche_product}} grouped by intent..." },
+          { slug: "short-script", title: "30s Faceless Demo Script", body: "Write a 30-second screen-recording demo script (0-3s hook, 3-22s before/after, 22-30s CTA)..." }
+        ],
+        Career: [
+          { slug: "cold-outreach", title: "Short Non-Pushy Cold Email", body: "75-word cold email to {{recipient_role}} offering {{value_prop}} + low-friction yes/no close..." },
+          { slug: "excel-formula", title: "Excel / Sheets Formula Builder", body: "Write clean {{app:Google Sheets}} formula for {{goal}} with IFERROR handling + 2-row example..." },
+          { slug: "data-clean", title: "Messy Text to CSV / JSON", body: "Extract raw text into structured {{format:CSV}} with standardized ISO dates and clean numbers..." }
+        ],
+        Productivity: [
+          { slug: "feynman", title: "Feynman Deep-Understanding Tutor", body: "Teach {{topic}} via Feynman Technique: plain analogy, 3 core principles, 3 diagnostic checks..." },
+          { slug: "prompt-up", title: "Meta-Prompt Optimizer", body: "Upgrade {{rough_prompt}} for 3x sharper AI output: role framing, constraints, output format..." },
+          { slug: "sop-create", title: "Repeatable Step-by-Step SOP", body: "Turn {{process}} into a zero-ambiguity SOP with prerequisites, checklist, and pitfalls..." }
+        ]
+      };
+
+      var vaultGrid = document.getElementById("vaultGrid");
+      var vtabs = document.querySelectorAll(".vtab");
+
+      function renderVault(cat) {
+        var items = VAULT_SAMPLES[cat] || VAULT_SAMPLES.Writing;
+        var out = "";
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          out += '<article class="vp-card">' +
+            '<div class="vp-top"><span class="vp-title">' + esc(it.title) + '</span><span class="vp-slug">//' + esc(it.slug) + "</span></div>" +
+            '<div class="vp-body">' + esc(it.body) + "</div></article>";
+        }
+        vaultGrid.innerHTML = out;
+      }
+
+      for (var t = 0; t < vtabs.length; t++) {
+        vtabs[t].addEventListener("click", function () {
+          for (var k = 0; k < vtabs.length; k++) {
+            vtabs[k].classList.remove("active");
+            vtabs[k].setAttribute("aria-selected", "false");
+          }
+          this.classList.add("active");
+          this.setAttribute("aria-selected", "true");
+          renderVault(this.getAttribute("data-cat"));
+        });
+      }
+      renderVault("Writing");
+      var firstFaq = document.getElementById("faq-first");
+      if (firstFaq) firstFaq.open = true;
+    })();
+  </script>
+</body>
+</html>
