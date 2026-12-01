@@ -42,8 +42,9 @@ Test the `//` command palette directly in your browser:
 | Custom trigger prefixes (`;`, `!!`, `/p`) | — | ✓ |
 | JSON Export & Import backups | — | ✓ |
 | Native Browser Sync across devices (zero external servers) | — | ✓ |
+| **FREE BONUS: AI Prompt Vault 2026** (100 dynamic prompts in offline app, CSV, Markdown & 1-click JSON) | — | ✓ |
 
-👉 **[Get SlashPrompt Pro Lifetime ($9 one-time)](https://8431912393394.gumroad.com/l/rbeqdw)**
+👉 **[Get SlashPrompt Pro + 100-Prompt Vault Bonus ($9 one-time)](https://8431912393394.gumroad.com/l/rbeqdw)**
 
 ---
 
