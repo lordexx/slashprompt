@@ -388,7 +388,7 @@
 
   function getCaretCoordinates(ctx) {
     // Try Range rect for contenteditable
-    if (ctx.type === "contenteditable") {
+    if (ctx.type === "contenteditable" && ctx.node) {
       try {
         const range = document.createRange();
         range.setStart(ctx.node, Math.max(0, ctx.start));
@@ -601,16 +601,19 @@
       el.focus();
       try {
         const sel = window.getSelection();
-        const range = document.createRange();
-        const maxLen = (ctx.node.textContent || "").length;
-        range.setStart(ctx.node, Math.min(ctx.start, maxLen));
-        range.setEnd(ctx.node, Math.min(ctx.end, maxLen));
-        sel.removeAllRanges();
-        sel.addRange(range);
+        if (ctx.node && ctx.node.nodeType === Node.TEXT_NODE) {
+          const range = document.createRange();
+          const maxLen = (ctx.node.textContent || "").length;
+          range.setStart(ctx.node, Math.min(ctx.start, maxLen));
+          range.setEnd(ctx.node, Math.min(ctx.end, maxLen));
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
 
         // execCommand('insertText') integrates cleanly with ProseMirror (ChatGPT/Claude), Quill (Gemini), Gmail, Lexical
         const inserted = document.execCommand("insertText", false, textToInsert);
-        if (!inserted) {
+        if (!inserted && sel && sel.rangeCount) {
+          const range = sel.getRangeAt(0);
           range.deleteContents();
           const textNode = document.createTextNode(textToInsert);
           range.insertNode(textNode);
@@ -765,18 +768,25 @@
             openPalette({ el: active, type: "input", start: pos, end: pos, query: "" });
           } else if (active.isContentEditable) {
             const sel = window.getSelection();
-            if (sel && sel.rangeCount) {
-              const r = sel.getRangeAt(0);
-              if (r.startContainer.nodeType === Node.TEXT_NODE) {
-                openPalette({
-                  el: active,
-                  type: "contenteditable",
-                  node: r.startContainer,
-                  start: r.startOffset,
-                  end: r.startOffset,
-                  query: ""
-                });
-              }
+            const r = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+            if (r && r.startContainer.nodeType === Node.TEXT_NODE) {
+              openPalette({
+                el: active,
+                type: "contenteditable",
+                node: r.startContainer,
+                start: r.startOffset,
+                end: r.startOffset,
+                query: ""
+              });
+            } else {
+              openPalette({
+                el: active,
+                type: "contenteditable",
+                node: null,
+                start: 0,
+                end: 0,
+                query: ""
+              });
             }
           }
         }

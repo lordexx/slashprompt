@@ -678,12 +678,22 @@
     /* Product Description Box (live interpolated by Gumroad) */
     .live-desc {
       margin-top: 18px;
-      padding: 14px 16px;
+      padding: 16px 18px;
       border-radius: 12px;
       background: var(--bg-soft);
       border: 1px solid var(--border);
       font-size: 13.5px;
       color: var(--text-soft);
+      line-height: 1.55;
+    }
+    .live-desc p + p, .live-desc p + ul { margin-top: 10px; }
+    .live-desc ul { margin-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .live-desc code {
+      background: var(--bg-elev);
+      color: var(--accent);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.9em;
     }
 
     /* FAQ */
@@ -889,7 +899,7 @@
             <p>Turn static prompts into reusable mini-forms using <code>{{topic}}</code> or <code>{{tone:direct}}</code>, plus instant <code>{{date}}</code>, <code>{{time}}</code>, <code>{{url}}</code>, and <code>{{clipboard}}</code>.</p>
           </article>
           <article class="card">
-            <div class="card-icon">0₿</div>
+            <div class="card-icon" aria-hidden="true">🔒</div>
             <h3>100% Local-First Privacy</h3>
             <p>No external database, no telemetry, no account required. Your prompts live strictly in your browser storage with optional native Browser Sync.</p>
           </article>

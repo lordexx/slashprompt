@@ -43,6 +43,52 @@ chrome.runtime.onInstalled.addListener(async () => {
   }
 });
 
+const SYNC_CHUNK_SIZE = 5500; // Safely below Chrome's 8,192-byte QUOTA_BYTES_PER_ITEM
+
+async function readSyncedPrompts() {
+  const metaWrap = await chrome.storage.sync.get(["prompts_meta", "prompts"]);
+  if (metaWrap.prompts_meta && Number.isInteger(metaWrap.prompts_meta.chunks)) {
+    const count = metaWrap.prompts_meta.chunks;
+    const keys = [];
+    for (let i = 0; i < count; i++) keys.push(`prompts_chunk_${i}`);
+    const data = await chrome.storage.sync.get(keys);
+    let joined = "";
+    for (let i = 0; i < count; i++) {
+      if (typeof data[`prompts_chunk_${i}`] !== "string") return null;
+      joined += data[`prompts_chunk_${i}`];
+    }
+    const parsed = JSON.parse(joined);
+    return Array.isArray(parsed) ? parsed : null;
+  }
+  if (Array.isArray(metaWrap.prompts) && metaWrap.prompts.length > 0) {
+    return metaWrap.prompts;
+  }
+  return null;
+}
+
+async function writeSyncedPrompts(prompts) {
+  const serialized = JSON.stringify(prompts);
+  const chunks = [];
+  for (let i = 0; i < serialized.length; i += SYNC_CHUNK_SIZE) {
+    chunks.push(serialized.slice(i, i + SYNC_CHUNK_SIZE));
+  }
+  const prevMeta = await chrome.storage.sync.get(["prompts_meta"]);
+  const oldCount = Number(prevMeta.prompts_meta?.chunks || 0);
+
+  const payload = { prompts_meta: { chunks: chunks.length, updatedAt: Date.now() } };
+  chunks.forEach((c, idx) => {
+    payload[`prompts_chunk_${idx}`] = c;
+  });
+
+  await chrome.storage.sync.set(payload);
+
+  const staleKeys = ["prompts"];
+  for (let i = chunks.length; i < oldCount; i++) {
+    staleKeys.push(`prompts_chunk_${i}`);
+  }
+  await chrome.storage.sync.remove(staleKeys);
+}
+
 async function getFullState() {
   const local = await chrome.storage.local.get(["prompts", "settings", "license"]);
   const settings = { ...DEFAULT_SETTINGS, ...(local.settings || {}) };
@@ -51,9 +97,9 @@ async function getFullState() {
 
   if (license.isPro && settings.syncEnabled) {
     try {
-      const synced = await chrome.storage.sync.get(["prompts"]);
-      if (Array.isArray(synced.prompts) && synced.prompts.length > 0) {
-        prompts = synced.prompts;
+      const synced = await readSyncedPrompts();
+      if (Array.isArray(synced) && synced.length > 0) {
+        prompts = synced;
       }
     } catch (_err) {
       // Fallback safely to local storage
@@ -79,7 +125,7 @@ async function savePrompts(prompts) {
 
   if (isPro && syncEnabled) {
     try {
-      await chrome.storage.sync.set({ prompts });
+      await writeSyncedPrompts(prompts);
     } catch (_err) {
       return { ok: true, warning: "Saved locally (browser sync quota exceeded)." };
     }
@@ -174,7 +220,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 
         if (isPro && nextSettings.syncEnabled && Array.isArray(local.prompts)) {
           try {
-            await chrome.storage.sync.set({ prompts: local.prompts });
+            await writeSyncedPrompts(local.prompts);
           } catch (_e) {
             // Ignore sync quota warning
           }

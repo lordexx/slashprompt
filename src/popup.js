@@ -66,6 +66,11 @@
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
       el.setAttribute("placeholder", tr(el.getAttribute("data-i18n-placeholder")));
     });
+    const varTokenBtn = document.getElementById("varTokenBtn");
+    if (varTokenBtn && I18N) {
+      const lang = I18N.detectLang(state.settings?.language || "auto");
+      varTokenBtn.dataset.token = lang === "es" ? "{{tema}}" : "{{topic}}";
+    }
   }
 
   function showToast(msg) {
