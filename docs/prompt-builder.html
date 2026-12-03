@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Online AI Prompt Variable Builder &amp; Template Filler ({{variables}})</title>
+  <meta name="description" content="Free browser tool to create reusable ChatGPT, Claude &amp; Gemini prompt templates with fillable {{variables}}, instant live preview, 1-click copy, and SlashPrompt JSON export." />
+  <link rel="canonical" href="https://lordexx.github.io/slashprompt/prompt-builder.html" />
+  <style>
+    :root { --bg:#0b1120; --surface:#0f172a; --surface2:#1e293b; --border:#273549; --text:#f8fafc; --muted:#94a3b8; --accent:#6366f1; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 72px; }
+    nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; flex-wrap:wrap; gap:12px; }
+    nav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
+    nav a:hover { color:#fff; }
+    h1 { font-size:clamp(26px,4vw,38px); margin-bottom:8px; }
+    .sub { color:var(--muted); margin-bottom:26px; }
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:12px; }
+    label { font-size:12.5px; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px; }
+    textarea, input { width:100%; background:#020617; border:1px solid var(--border); border-radius:9px; padding:10px 12px; color:#fff; font-size:13.5px; font-family:inherit; outline:none; }
+    textarea { min-height:190px; font-family:ui-monospace,Consolas,monospace; resize:vertical; }
+    textarea:focus, input:focus { border-color:var(--accent); }
+    .btn { padding:10px 16px; border-radius:9px; border:1px solid var(--border); background:var(--surface2); color:#fff; font-weight:700; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+    .btn-p { background:var(--accent); border-color:var(--accent); }
+    .banner { margin-top:28px; padding:22px; border-radius:14px; background:linear-gradient(150deg,#131c36,#0f172a); border:1px solid var(--accent); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    @media (max-width:760px) { .cols { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a style="color:#fff;font-weight:800;font-size:17px;" href="index.html">// SlashPrompt</a>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="index.html">Browser Extension</a>
+        <a href="https://lordexx.github.io/launchkit/" target="_blank" rel="noopener">HTML Templates</a>
+        <a href="https://8431912393394.gumroad.com/l/free-ai-web-starter-kit" target="_blank" rel="noopener">Free 15-Prompt Pack</a>
+      </div>
+    </nav>
+
+    <h1>Free AI Prompt <code>{{Variable}}</code> Builder</h1>
+    <p class="sub">Write any reusable prompt using <code>{{variable:default}}</code> placeholders on the left — fill values on the right and copy the final prompt in 1 click.</p>
+
+    <div class="cols">
+      <div class="card">
+        <div>
+          <label for="tplBox">1. Prompt Template (use <code>{{name}}</code> or <code>{{tone:direct}}</code>)</label>
+          <textarea id="tplBox">Act as a {{role:senior product strategist}}. Review my plan for {{project:launching a SaaS}} targeting {{audience:solo founders}}.
+
+Return:
+1. Top 3 blind spots or risks
+2. Highest-leverage $0 growth channel
+3. A sharper 1-sentence value proposition in a {{tone:clear, zero-fluff}} tone.</textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="addVarBtn" type="button">+ Insert {{variable}}</button>
+          <button class="btn" id="exportJsonBtn" type="button">Export SlashPrompt JSON</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="varsContainer" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+        <div>
+          <label for="outBox">2. Final Compiled Prompt</label>
+          <textarea id="outBox" readonly></textarea>
+        </div>
+        <button class="btn btn-p" id="copyBtn" type="button">Copy Final Prompt</button>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div>
+        <strong>Want to trigger your templates inside ChatGPT, Claude &amp; Gmail by typing <code>//</code>?</strong>
+        <div style="font-size:13.5px;color:var(--muted);">Get SlashPrompt Pro + 100 ready-made dynamic prompts ($9 one-time, zero subscription).</div>
+      </div>
+      <a class="btn btn-p" href="https://8431912393394.gumroad.com/l/rbeqdw" target="_blank" rel="noopener">Unlock SlashPrompt Pro ($9) →</a>
+    </div>
+  </div>
+
+  <script>
+    var tplBox = document.getElementById("tplBox");
+    var varsContainer = document.getElementById("varsContainer");
+    var outBox = document.getElementById("outBox");
+    var currentValues = {};
+
+    function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    function syncBuilder() {
+      var text = tplBox.value;
+      var rx = /\{\{\s*([a-zA-Z0-9_-]+)(?::([^}]*))?\s*\}\}/g;
+      var found = [], seen = {};
+      var m;
+      while ((m = rx.exec(text)) !== null) {
+        if (!seen[m[1]]) { seen[m[1]] = true; found.push({ name: m[1], def: m[2] || "" }); }
+      }
+      varsContainer.innerHTML = found.map(function(v){
+        var val = currentValues[v.name] !== undefined ? currentValues[v.name] : v.def;
+        return '<div><label>' + esc(v.name) + '</label><input type="text" data-v="' + esc(v.name) + '" value="' + esc(val) + '" /></div>';
+      }).join("");
+      varsContainer.querySelectorAll("input").forEach(function(inp){
+        inp.addEventListener("input", function(){
+          currentValues[inp.dataset.v] = inp.value;
+          compileOutput();
+        });
+      });
+      compileOutput();
+    }
+
+    function compileOutput() {
+      outBox.value = tplBox.value.replace(/\{\{\s*([a-zA-Z0-9_-]+)(?::([^}]*))?\s*\}\}/g, function(_m, n, d){
+        var v = currentValues[n];
+        return (v !== undefined && v !== "") ? v : (d || "{{" + n + "}}");
+      });
+    }
+
+    tplBox.addEventListener("input", syncBuilder);
+    document.getElementById("addVarBtn").addEventListener("click", function(){
+      var s = tplBox.selectionStart || tplBox.value.length;
+      tplBox.value = tplBox.value.slice(0, s) + "{{custom_var}}" + tplBox.value.slice(s);
+      tplBox.focus();
+      syncBuilder();
+    });
+    document.getElementById("copyBtn").addEventListener("click", function(){
+      navigator.clipboard.writeText(outBox.value);
+      var b = document.getElementById("copyBtn");
+      b.textContent = "✓ Copied to Clipboard!";
+      setTimeout(function(){ b.textContent = "Copy Final Prompt"; }, 1600);
+    });
+    document.getElementById("exportJsonBtn").addEventListener("click", function(){
+      var payload = JSON.stringify({ app:"SlashPrompt", version:"1.0.0", prompts:[{ id:"custom-" + Date.now(), title:"Custom Built Prompt", shortcut:"custom", category:"Custom", body:tplBox.value }] }, null, 2);
+      var url = URL.createObjectURL(new Blob([payload], { type:"application/json" }));
+      var a = document.createElement("a"); a.href = url; a.download = "slashprompt-template.json"; a.click();
+    });
+    syncBuilder();
+  </script>
+</body>
+</html>
