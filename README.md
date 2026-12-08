@@ -3,9 +3,12 @@
 > **Type `//` anywhere on the web to expand AI prompts & text snippets in 1 keystroke.**
 > 100% local-first · No account · Zero tracking · No monthly subscription.
 
+[![Firefox Add-on](https://img.shields.io/amo/v/slashprompt-expander?style=for-the-badge&logo=firefox-browser&label=Firefox%20Add-on&color=ff7139)](https://addons.mozilla.org/en-US/firefox/addon/slashprompt-expander/)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20%2F%2F%20Online-6366f1?style=for-the-badge)](https://lordexx.github.io/slashprompt/)
-[![Download Latest](https://img.shields.io/badge/Download-v1.0.0%20Free-22c55e?style=for-the-badge)](https://github.com/lordexx/slashprompt/releases/latest)
+[![Download Latest](https://img.shields.io/badge/Chrome%20%2F%20Edge-v1.0.0%20Free-22c55e?style=for-the-badge)](https://github.com/lordexx/slashprompt/releases/latest)
 [![Pro Lifetime](https://img.shields.io/badge/Pro%20Lifetime-%249%20One--Time-8b5cf6?style=for-the-badge)](https://8431912393394.gumroad.com/l/rbeqdw)
+
+👉 **1-Click Install on Firefox (Official Mozilla Add-ons):** [**https://addons.mozilla.org/en-US/firefox/addon/slashprompt-expander/**](https://addons.mozilla.org/en-US/firefox/addon/slashprompt-expander/)
 
 ![SlashPrompt Preview](assets/store/promo-1280x800.png)
 
@@ -48,14 +51,16 @@ Test the `//` command palette directly in your browser:
 
 ---
 
-## Quick Install (Chrome, Edge, Brave, Opera, Firefox)
+## Quick Install (Firefox, Chrome, Edge, Brave, Opera)
 
-1. Download the latest ZIP from **[GitHub Releases](https://github.com/lordexx/slashprompt/releases/latest)**:
-   - Chrome / Edge / Brave / Opera: `slashprompt-v1.0.0.zip`
-   - Firefox: `slashprompt-firefox-v1.0.0.zip`
-2. Unzip the folder.
-3. Open `chrome://extensions` or `edge://extensions` → enable **Developer mode** → click **Load unpacked** → select the unzipped folder.
-4. Click inside any text box on ChatGPT, Claude, Gemini, or Gmail and type **`//`** (or press `Alt+Shift+P`).
+### Option A — Firefox (1-Click Official Mozilla Store)
+1. Open [**SlashPrompt on Mozilla Firefox Add-ons**](https://addons.mozilla.org/en-US/firefox/addon/slashprompt-expander/) and click **Add to Firefox**.
+2. Click inside any text box on ChatGPT, Claude, Gemini, or Gmail and type **`//`** (or press `Alt+Shift+P`).
+
+### Option B — Chrome, Edge, Brave & Opera
+1. Download `slashprompt-v1.0.0.zip` from **[GitHub Releases](https://github.com/lordexx/slashprompt/releases/latest)** and unzip the folder.
+2. Open `chrome://extensions` or `edge://extensions` → enable **Developer mode** → click **Load unpacked** → select the unzipped folder.
+3. Click inside any text box on ChatGPT, Claude, Gemini, or Gmail and type **`//`** (or press `Alt+Shift+P`).
 
 ---
 

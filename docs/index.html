@@ -38,6 +38,8 @@
     .btn:hover { background:#273549; transform:translateY(-1px); }
     .btn-primary { background:var(--accent); border-color:var(--accent); }
     .btn-primary:hover { background:#4f46e5; }
+    .btn-firefox { background:linear-gradient(135deg,#ea580c,#d97706); border-color:#f97316; color:#fff; }
+    .btn-firefox:hover { background:linear-gradient(135deg,#c2410c,#b45309); }
 
     /* Interactive Live Demo */
     .demo-section { max-width:760px; margin:0 auto 60px; background:var(--surface); border:1px solid #334155; border-radius:16px; padding:20px; box-shadow:0 24px 60px rgba(2,6,23,.55); position:relative; }
@@ -96,8 +98,9 @@
       <h1 data-i18n-html="heroTitle">Type <code>//</code> anywhere to expand AI prompts in 1 keystroke.</h1>
       <p class="sub" data-i18n="heroSub">Works across ChatGPT, Claude, Gemini, Gmail, LinkedIn, Notion &amp; every website. Private by design — your prompts never leave your browser.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/lordexx/slashprompt/releases/latest" target="_blank" rel="noopener" data-i18n="ctaDownload">Download Free Extension</a>
-        <a class="btn" href="https://8431912393394.gumroad.com/l/rbeqdw" target="_blank" rel="noopener" data-i18n="ctaPro">Unlock Pro — $9 Lifetime</a>
+        <a class="btn btn-firefox" href="https://addons.mozilla.org/en-US/firefox/addon/slashprompt-expander/" target="_blank" rel="noopener noreferrer" data-i18n="ctaFirefox">Install on Firefox (Official Add-on)</a>
+        <a class="btn btn-primary" href="https://github.com/lordexx/slashprompt/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="ctaDownload">Download Chrome / Edge (Free)</a>
+        <a class="btn" href="https://8431912393394.gumroad.com/l/rbeqdw" target="_blank" rel="noopener noreferrer" data-i18n="ctaPro">Unlock Pro — $9 Lifetime</a>
       </div>
     </section>
 
@@ -142,7 +145,10 @@
           <li data-i18n="pf3">✓ Built-in date, time, URL &amp; title tokens</li>
           <li data-i18n="pf4">✓ Bilingual (English &amp; Español)</li>
         </ul>
-        <a class="btn" style="justify-content:center;" href="https://github.com/lordexx/slashprompt/releases/latest" target="_blank" rel="noopener" data-i18n="btnGetFree">Download Free (Chrome / Edge / Firefox / Opera)</a>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a class="btn btn-firefox" style="justify-content:center;" href="https://addons.mozilla.org/en-US/firefox/addon/slashprompt-expander/" target="_blank" rel="noopener noreferrer" data-i18n="btnFirefoxFree">Install on Firefox (Official Add-on)</a>
+          <a class="btn" style="justify-content:center;" href="https://github.com/lordexx/slashprompt/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="btnGetFree">Download Free (Chrome / Edge / Brave / Opera)</a>
+        </div>
       </div>
       <div class="price-card pro">
         <h3 data-i18n="pProTitle">Pro Lifetime</h3>
@@ -160,10 +166,10 @@
     </section>
 
     <section class="install-box">
-      <h2 data-i18n="instTitle">Quick Install (Chrome, Edge, Brave, Opera, Firefox)</h2>
+      <h2 data-i18n="instTitle">Quick Install (Firefox, Chrome, Edge, Brave, Opera)</h2>
       <ol>
-        <li data-i18n-html="inst1">Download the latest release ZIP from <a style="color:#a5b4fc;" href="https://github.com/lordexx/slashprompt/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> (or install directly from Firefox Add-ons / Opera Add-ons once listed).</li>
-        <li data-i18n-html="inst2">Unzip the folder, open <code>chrome://extensions</code> or <code>edge://extensions</code>, turn on <strong>Developer Mode</strong>, and click <strong>Load unpacked</strong>.</li>
+        <li data-i18n-html="inst1"><strong>Firefox (1-Click Official Store):</strong> Install directly from <a style="color:#a5b4fc;" href="https://addons.mozilla.org/en-US/firefox/addon/slashprompt-expander/" target="_blank" rel="noopener noreferrer">Mozilla Firefox Add-ons</a>.</li>
+        <li data-i18n-html="inst2"><strong>Chrome, Edge, Brave &amp; Opera:</strong> Download the latest ZIP from <a style="color:#a5b4fc;" href="https://github.com/lordexx/slashprompt/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>, unzip the folder, open <code>chrome://extensions</code> or <code>edge://extensions</code>, turn on <strong>Developer Mode</strong>, and click <strong>Load unpacked</strong>.</li>
         <li data-i18n-html="inst3">Open ChatGPT, Claude, Gemini, or Gmail, type <code>//</code>, and press <strong>Enter</strong>.</li>
       </ol>
     </section>
@@ -171,6 +177,7 @@
     <footer>
       <span>© 2026 SlashPrompt</span>
       <span style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="https://addons.mozilla.org/en-US/firefox/addon/slashprompt-expander/" target="_blank" rel="noopener noreferrer">Firefox Add-on</a>
         <a href="prompt-builder.html">Free Prompt Builder</a>
         <a href="text-blaze-alternative.html">vs Text Blaze</a>
         <a href="aiprm-alternative.html">vs AIPRM</a>
@@ -262,7 +269,8 @@
         pill: "100% LOCAL · SIN CUENTAS · SIN SUSCRIPCIÓN",
         heroTitle: "Escribe <code>//</code> en cualquier web para insertar prompts de IA al instante.",
         heroSub: "Funciona en ChatGPT, Claude, Gemini, Gmail, LinkedIn, Notion y cualquier sitio web. 100% privado: tus prompts nunca salen de tu navegador.",
-        ctaDownload: "Descargar Extensión Gratis", ctaPro: "Desbloquear Pro — $9 Vitalicio",
+        ctaFirefox: "Instalar en Firefox (Add-on Oficial)",
+        ctaDownload: "Descargar Chrome / Edge (Gratis)", ctaPro: "Desbloquear Pro — $9 Vitalicio",
         demoLabel: "Pruébalo en vivo aquí — escribe // abajo o haz clic en un atajo:",
         f1t: "Funciona en cualquier sitio", f1d: "Inputs, textareas y editores ricos (ChatGPT, Claude, Gemini, Gmail) sin hacks frágiles que se rompen cada semana.",
         f2t: "Variables dinámicas <code>{{variables}}</code>", f2d: "Crea plantillas reutilizables con campos como <code>{{nombre}}</code> y <code>{{tema}}</code>, más <code>{{date}}</code>, <code>{{time}}</code> y <code>{{clipboard}}</code>.",
@@ -270,16 +278,17 @@
         pFreeTitle: "Gratis para siempre", pFreeSub: "/ siempre",
         pf1: "✓ Hasta 10 prompts y plantillas", pf2: "✓ Paleta instantánea <code>//</code> en cualquier web",
         pf3: "✓ Tokens automáticos de fecha, hora, URL y título", pf4: "✓ Bilingüe (Español e Inglés)",
-        btnGetFree: "Descargar Gratis (Chrome / Edge / Firefox / Opera)",
+        btnFirefoxFree: "Instalar en Firefox (Add-on Oficial)",
+        btnGetFree: "Descargar Gratis (Chrome / Edge / Brave / Opera)",
         pProTitle: "Pro Vitalicio", pProSub: "pago único",
         pp1: "✓ Prompts y plantillas ilimitados", pp2: "✓ Ventana de <code>{{variables}}</code> en todos tus prompts",
         pp3: "✓ Prefijos personalizados (<code>;</code>, <code>!!</code>, <code>/p</code>)", pp4: "✓ Respaldos Exportar / Importar JSON",
         pp5: "✓ Sincronización nativa entre dispositivos",
         pp6: "✓ <strong>BONO GRATIS:</strong> AI Prompt Vault 2026 (100 prompts + app offline + pack JSON 1 clic)",
         btnBuyPro: "Obtener Pro + 100 Prompts ($9)",
-        instTitle: "Instalación rápida (Chrome, Edge, Brave, Opera, Firefox)",
-        inst1: "Descarga el último archivo ZIP en <a style='color:#a5b4fc;' href='https://github.com/lordexx/slashprompt/releases/latest' target='_blank' rel='noopener'>GitHub Releases</a>.",
-        inst2: "Descomprime la carpeta, abre <code>chrome://extensions</code> o <code>edge://extensions</code>, activa <strong>Modo de desarrollador</strong> y pulsa <strong>Cargar descomprimida</strong>.",
+        instTitle: "Instalación rápida (Firefox, Chrome, Edge, Brave, Opera)",
+        inst1: "<strong>Firefox (Tienda Oficial en 1 clic):</strong> Instálalo directamente desde <a style='color:#a5b4fc;' href='https://addons.mozilla.org/en-US/firefox/addon/slashprompt-expander/' target='_blank' rel='noopener noreferrer'>Mozilla Firefox Add-ons</a>.",
+        inst2: "<strong>Chrome, Edge, Brave y Opera:</strong> Descarga el último ZIP en <a style='color:#a5b4fc;' href='https://github.com/lordexx/slashprompt/releases/latest' target='_blank' rel='noopener noreferrer'>GitHub Releases</a>, descomprime la carpeta, abre <code>chrome://extensions</code> o <code>edge://extensions</code>, activa <strong>Modo de desarrollador</strong> y pulsa <strong>Cargar descomprimida</strong>.",
         inst3: "Abre ChatGPT, Claude, Gemini o Gmail, escribe <code>//</code> y pulsa <strong>Enter</strong>."
       }
     };
